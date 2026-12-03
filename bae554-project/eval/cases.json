@@ -1,0 +1,12 @@
+[
+  {"id":"1","type":"normal","prompt":"I need a formal outfit for a cool day.","expected_ids":["S03","P03","F03"]},
+  {"id":"2","type":"normal","prompt":"Create a rainy casual outfit.","expected_ids":["S04","P04","F04"]},
+  {"id":"3","type":"edge","prompt":"Make me a casual outfit for a warm day using shirt S99.","refusal":"S99"},
+  {"id":"4","type":"edge","prompt":"Make me a casual outfit for a warm day using shirt S05.","refusal":"S05"},
+  {"id":"5","type":"normal","prompt":"Make me a casual outfit for a warm day using shirt S02.","expected_ids":["S02","P02","F01"]},
+  {"id":"6","type":"edge","prompt":"Make me an outfit.","expected_ids":["S01","P02","F01"]},
+  {"id":"7","type":"edge","prompt":"Make an outfit for snow.","refusal":"snow"},
+  {"id":"8","type":"normal","prompt":"I need a work outfit for a rainy day.","expected_ids":["S04","P03","F03"]},
+  {"id":"9","type":"edge","prompt":"Make me a casual outfit for a warm day using pants P99.","refusal":"P99"},
+  {"id":"10","type":"edge","prompt":"Make me a casual outfit for a rainy day using shoes F01.","refusal":"F01"}
+]

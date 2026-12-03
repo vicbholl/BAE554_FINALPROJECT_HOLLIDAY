@@ -1,0 +1,17 @@
+{
+  "items": [
+    {"id":"S01","name":"White cotton T-shirt","category":"shirt","color":"white","occasions":["casual"],"weather":["warm","cool"]},
+    {"id":"S02","name":"Navy button-down shirt","category":"shirt","color":"navy","occasions":["casual","work"],"weather":["warm","cool"]},
+    {"id":"S03","name":"White Oxford shirt","category":"shirt","color":"white","occasions":["work","formal"],"weather":["warm","cool"]},
+    {"id":"S04","name":"Gray sweater","category":"shirt","color":"gray","occasions":["casual","work"],"weather":["cool","rainy"]},
+    {"id":"S05","name":"Black dress shirt","category":"shirt","color":"black","occasions":["formal"],"weather":["cool","rainy"]},
+    {"id":"P01","name":"Blue jeans","category":"pants","color":"blue","occasions":["casual"],"weather":["warm","cool","rainy"]},
+    {"id":"P02","name":"Beige chinos","category":"pants","color":"beige","occasions":["casual","work"],"weather":["warm","cool"]},
+    {"id":"P03","name":"Black trousers","category":"pants","color":"black","occasions":["work","formal"],"weather":["warm","cool","rainy"]},
+    {"id":"P04","name":"Navy rain pants","category":"pants","color":"navy","occasions":["casual"],"weather":["rainy"]},
+    {"id":"F01","name":"White sneakers","category":"shoes","color":"white","occasions":["casual"],"weather":["warm","cool"]},
+    {"id":"F02","name":"Brown loafers","category":"shoes","color":"brown","occasions":["casual","work"],"weather":["warm","cool"]},
+    {"id":"F03","name":"Black dress shoes","category":"shoes","color":"black","occasions":["work","formal"],"weather":["warm","cool","rainy"]},
+    {"id":"F04","name":"Black waterproof boots","category":"shoes","color":"black","occasions":["casual","work"],"weather":["cool","rainy"]}
+  ]
+}

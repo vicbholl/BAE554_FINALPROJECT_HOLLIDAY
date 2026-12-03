@@ -1,0 +1,1 @@
+No separate custom tool is required. Hermes uses its built-in file and terminal tools. The outfit selector is packaged with the skill at `skill/scripts/create_outfit.py` so it installs with the skill.
