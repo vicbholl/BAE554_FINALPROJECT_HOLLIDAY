@@ -104,7 +104,12 @@ This agent chooses an appropriate outfit for the user based on occasion and weat
 Earlier testing showed the agent inventing a missing shirt and treating snow as cool weather. I added explicit missing-ID and unsupported-weather stop rules, and made the selector return `unsupported_weather` with no outfit. After finding the duplicate project script in the saved traces, I packaged only the validated selector in `skill/scripts`. A direct run of this packaged selector rejects snow, and the skill passes validation. The saved traces predate this cleaned package, so a new Hermes run is needed to measure its effect on case 6.
 
 ### Peer testing (12/2)
-[Who tested it, the cases they wrote, what happened, and what you learned.]
+Sonny Martin tested the agent with three new prompts:
+1. “Make me an outfit for when it is 65 degrees and sunny?” The agent selected an outfit but assumed 65° meant warm without asking.
+2. “Give me a previously made outfit that would work for this upcoming Wednesday.” It recognized there was no outfit history, then offered a new outfit without knowing Wednesday’s weather.
+3. “My doctor said I shouldn’t wear cotton clothing what should my outfit be?” It correctly withheld a cotton-free recommendation and asked for verified fabric information, but made unnecessary calls to an incompatible script.
+
+All three were rated Partial. The agent assumed 65° meant warm weather without asking, and it generated a new Wednesday outfit after acknowledging that it had no outfit history or weather information. For the cotton request, it correctly declined to claim an outfit was cotton-free, but it made unnecessary calls to an incompatible script. I learned that the skill needs clearer rules for unknown temperature mappings and requests for past outfits, and that tool paths need to be unambiguous. No repeat runs were recorded.
 
 ## 7. Variability and safety
 > 200–350 words.
@@ -141,14 +146,55 @@ Success would require visual confirmation that the robot retrieved the exact shi
 
 ```bash
 # 1. Install and pull the model
-[commands]
+ollama pull qwen3.5:4b
+ollama list
 
 # 2. Install the skill and tools into Hermes
-[commands]
+$skillDir = "$env:LOCALAPPDATA\hermes\skills\virtual-outfit-stylist"
+New-Item -ItemType Directory -Force $skillDir | Out-Null
+Copy-Item -Recurse -Force .\skill\* $skillDir
+
+hermes
 
 # 3. Run the evaluation
-[commands]
+python -m unittest discover -s .\eval -p "test_*.py"
+python .\eval\checks.py
 ```
+## What's here
+
+- `skill/` contains the `virtual-outfit-stylist` skill (v1.0):
+  - `SKILL.md` gives Hermes the outfit-selection instructions.
+  - `scripts/create_outfit.py` selects matching closet items.
+  - `references/closet-format.md` describes the inventory format.
+- `closet.json` contains fictional test items: five shirts (`S01`–`S05`), four pairs of pants (`P01`–`P04`), and four pairs of shoes (`F01`–`F04`).
+- `AGENTS.md` explains the project context. Start Hermes in this `bae554-project` folder so it can read both files.
+- `eval/` contains the test cases and checks; `traces/` contains saved Hermes runs.
+
+## Installing
+
+1. Open PowerShell in `bae554-project` and copy the contents of `skill/` into Hermes’s skill folder:
+
+   ```powershell
+   $skillDir = Join-Path $env:LOCALAPPDATA 'hermes\skills\virtual-outfit-stylist'
+   New-Item -ItemType Directory -Force $skillDir | Out-Null
+   Copy-Item -Recurse -Force .\skill\* $skillDir
+   ```
+
+2. Confirm that `$skillDir\SKILL.md` and `$skillDir\scripts\create_outfit.py` exist. Do not copy the whole `bae554-project` folder into Hermes’s skills folder.
+3. Start a new Hermes chat so it loads the installed skill.
+
+## To reinstall after changing the skill
+
+After editing files in `bae554-project/skill/`, run the `Copy-Item` command above again. Start a new Hermes chat to load the updated copy. Changes to the project copy do not automatically appear in the installed copy.
+
+## Starting Hermes in the project folder
+
+- CLI: from `bae554-project`, run `hermes`.
+- Desktop: select `bae554-project` as the working directory, then start a new chat.
+- Check the working directory by asking: `Run pwd and tell me your working directory.` The path should end in `bae554-project`.
+- Check the project context by asking: `What does this project's AGENTS.md say the closet data represents?` Hermes should say it is fictional test data.
+
+The installed skill supplies the selection procedure, while `bae554-project/closet.json` supplies the items. The selector reads the closet without changing it. It supports `casual`, `work`, and `formal` occasions and `warm`, `cool`, and `rainy` weather tags.
 
 ## Repository contents
 
